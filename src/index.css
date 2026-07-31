@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   DESIGN TOKENS — "The Ledger" identity
+   A CA/CS compliance platform's visual language draws from
+   filings, ink stamps, and ledger books rather than generic
+   SaaS gradients.
+   ========================================================== */
+@theme {
+    --color-ink: #12203D;       /* primary text / dark sections */
+    --color-ink-2: #1B2C4F;     /* secondary ink, panels on dark */
+    --color-paper: #F6F3EC;     /* light section background */
+    --color-paper-2: #EFEAE0;   /* card background on paper */
+    --color-seal: #A63A32;      /* stamp red — sparing accent only */
+    --color-seal-dark: #7E2B25;
+    --color-ledger: #29594B;    /* verified/success green */
+    --color-ledger-light: #E7EFEA;
+    --color-brass: #B4915B;     /* premium/border detail */
+    --color-slate-ink: #5B6472; /* secondary text on paper */
+    --color-mist: #A9B4C4;      /* secondary text on ink */
+
+    --font-display: "Fraunces", "Georgia", serif;
+    --font-body: "IBM Plex Sans", "Space Grotesk", sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+body {
+    font-family: "IBM Plex Sans", "Space Grotesk", sans-serif;
+    background-color: #F6F3EC;
+}
+
+/* Perforated "tear line" divider — used sparingly at real process
+   boundaries (e.g. between hero and the filing process), never as
+   generic decoration. */
+.perforation {
+    position: relative;
+    border: none;
+    height: 1px;
+    background-image: repeating-linear-gradient(
+        to right,
+        #C9C0AE 0,
+        #C9C0AE 6px,
+        transparent 6px,
+        transparent 14px
+    );
+}
+
+/* Ink-stamp / seal signature element */
+.ink-seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;
+    border-radius: 9999px;
+}
+.ink-seal::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    opacity: 0.6;
+}
+
+/* src/index.css or src/styles/global.css */
+
+/* ==========================================================
+   CUSTOM TOAST STYLES
+   ========================================================== */
+
+/* Toast Container */
+.toast-container {
+  z-index: 9999 !important;
+}
+
+/* Toast Wrapper */
+.custom-toast-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Toast animations */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+/* Toast enter/exit animations */
+.toast-enter {
+  animation: toastSlideIn 0.3s ease-out forwards;
+}
+
+.toast-exit {
+  animation: toastSlideOut 0.2s ease-in forwards;
+}
+
+/* Toast progress bar */
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 0 0 12px 12px;
+  transition: width 0.1s linear;
+}
+
+/* Responsive toast */
+@media (max-width: 640px) {
+  .toast-container {
+    padding: 0 16px !important;
+    max-width: 100% !important;
+  }
+  
+  .custom-toast-wrapper {
+    max-width: 100% !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .custom-toast-wrapper .toast-content {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+}
