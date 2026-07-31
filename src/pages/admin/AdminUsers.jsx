@@ -1027,10 +1027,12 @@ const AdminUsers = () => {
 
         {/* Users Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
-              <UserSkeleton key={i} />
-            ))}
+          <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+            <div className="text-center">
+              <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-sm text-slate-500 font-medium">Loading Users…</p>
+              <p className="text-xs text-slate-400 mt-1">Please wait while fetching users</p>
+            </div>
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">

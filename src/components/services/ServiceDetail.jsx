@@ -1433,29 +1433,40 @@ const renderDocumentsSection = () => {
     return imageUrl;
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-        <div className="animate-pulse">
-          <div className="h-[400px] bg-gradient-to-r from-slate-200 to-slate-100"></div>
-          <div className="mx-auto w-[90%] max-w-7xl py-12">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-              <div className="lg:col-span-2 space-y-6">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-56 bg-slate-200 rounded-xl"></div>
-                ))}
-              </div>
-              <div className="space-y-6">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-40 bg-slate-200 rounded-xl"></div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+  // if (loading) {
+  //   return (
+  //     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+  //       <div className="animate-pulse">
+  //         <div className="h-[400px] bg-gradient-to-r from-slate-200 to-slate-100"></div>
+  //         <div className="mx-auto w-[90%] max-w-7xl py-12">
+  //           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+  //             <div className="lg:col-span-2 space-y-6">
+  //               {[1, 2, 3].map((i) => (
+  //                 <div key={i} className="h-56 bg-slate-200 rounded-xl"></div>
+  //               ))}
+  //             </div>
+  //             <div className="space-y-6">
+  //               {[1, 2, 3].map((i) => (
+  //                 <div key={i} className="h-40 bg-slate-200 rounded-xl"></div>
+  //               ))}
+  //             </div>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
+
+
+  if (loading) return (
+    <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+      <div className="text-center">
+        <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-sm text-slate-500 font-medium">Loading Service…</p>
+        <p className="text-xs text-slate-400 mt-1">Please wait while fetching service</p>
       </div>
-    );
-  }
+    </div>
+  );
 
   if (error || !service) {
     return (
@@ -2065,6 +2076,7 @@ const renderDocumentsSection = () => {
         </div>
       )}
 
+{/* */}
       {/* CTA Banner */}
       <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 py-16">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3')] bg-cover bg-center opacity-10"></div>

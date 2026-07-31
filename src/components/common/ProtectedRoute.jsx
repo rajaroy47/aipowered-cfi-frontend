@@ -38,26 +38,17 @@ export const ProtectedRoute = ({
 
   // Loading State
   if (loading || checking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center"
-        >
-          <div className="relative">
-            <div className="w-16 h-16 mx-auto">
-              <div className="absolute inset-0 border-4 border-slate-200 rounded-full"></div>
-              <div className="absolute inset-0 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-              </div>
-            </div>
-            <p className="mt-4 text-sm text-slate-500 font-medium">Loading...</p>
-          </div>
-        </motion.div>
-      </div>
-    );
+    // return (
+    //   <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+    //     <div className="text-center">
+    //       <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+    //       <p className="text-sm text-slate-500 font-medium">Loading Service…</p>
+    //       <p className="text-xs text-slate-400 mt-1">Please wait while fetching service</p>
+    //     </div>
+    //   </div>
+    // );
+    return
+
   }
 
   // Account Error States (Blocked, Deactivated, Deleted)

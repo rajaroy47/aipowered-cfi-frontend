@@ -331,17 +331,13 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <AdminLayout>
-        <div className="animate-pulse space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="bg-slate-200 rounded-2xl h-32"></div>
-            ))}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-slate-200 rounded-2xl h-96"></div>
-            <div className="bg-slate-200 rounded-2xl h-96"></div>
-          </div>
-        </div>
+        <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+      <div className="text-center">
+        <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-sm text-slate-500 font-medium">Loading Admin Dashboard…</p>
+        <p className="text-xs text-slate-400 mt-1">Please wait while fetching admin dashboard</p>
+      </div>
+    </div>
       </AdminLayout>
     );
   }

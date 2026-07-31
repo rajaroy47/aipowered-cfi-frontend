@@ -122,14 +122,27 @@ export const Checkout = () => {
 
   if (!service || !plans) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-600 border-t-transparent mx-auto mb-4"></div>
-          <p className="text-slate-500">Loading checkout...</p>
-        </div>
+      <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+      <div className="text-center">
+        <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-sm text-slate-500 font-medium">Loading Checkout…</p>
+        <p className="text-xs text-slate-400 mt-1">Please wait while fetching checkout</p>
       </div>
+    </div>
     );
   }
+
+// if (loading) return (
+//     <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+//       <div className="text-center">
+//         <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+//         <p className="text-sm text-slate-500 font-medium">Loading Service…</p>
+//         <p className="text-xs text-slate-400 mt-1">Please wait while fetching service</p>
+//       </div>
+//     </div>
+//   );
+
+
 
   const planKeys = Object.keys(plans);
   const selectedPlanData = plans[selectedPlan];

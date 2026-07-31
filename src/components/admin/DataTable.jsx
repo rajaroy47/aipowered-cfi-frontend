@@ -6,7 +6,8 @@ import { FiChevronUp, FiChevronDown } from 'react-icons/fi';
 const DataTable = ({ 
   columns, 
   data, 
-  loading, 
+  loading,
+  msg,
   emptyMessage = 'No data found',
   onRowClick,
   itemsPerPage = 10
@@ -39,12 +40,13 @@ const DataTable = ({
 
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <div className="p-8 text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent mx-auto"></div>
-          <p className="mt-4 text-slate-500">Loading...</p>
-        </div>
+      <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+      <div className="text-center">
+        <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-sm text-slate-500 font-medium">{msg?msg[0]:"Loading Data..."}</p>
+        <p className="text-xs text-slate-400 mt-1">{msg?msg[1]:"Please wait while fetching the data"}</p>
       </div>
+    </div>
     );
   }
 

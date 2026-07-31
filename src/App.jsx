@@ -10,6 +10,8 @@ import Footer from './components/Footer';
 import NewsletterPopup from './components/common/NewsletterPopup';
 import AIChatWidget from './components/common/AIChatWidget';
 
+import ScrollToTop from './components/ScrollToTop';
+
 // ==========================================================
 // AUTH PAGES
 // ==========================================================
@@ -178,6 +180,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Toaster {...toastConfig} />
 
         <Routes>

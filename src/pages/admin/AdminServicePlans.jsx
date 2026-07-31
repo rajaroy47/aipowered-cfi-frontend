@@ -959,26 +959,12 @@ const AdminServicePlans = () => {
 
         {/* Plans List */}
         {loading ? (
-          <div className="space-y-4">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 animate-pulse">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="h-6 bg-slate-200 rounded w-1/3"></div>
-                    <div className="h-4 bg-slate-200 rounded w-1/4 mt-2"></div>
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 bg-slate-200 rounded-lg"></div>
-                    <div className="w-8 h-8 bg-slate-200 rounded-lg"></div>
-                  </div>
-                </div>
-                <div className="grid grid-cols-3 gap-4 mt-4">
-                  {[...Array(3)].map((_, j) => (
-                    <div key={j} className="h-32 bg-slate-200 rounded-xl"></div>
-                  ))}
-                </div>
-              </div>
-            ))}
+          <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+            <div className="text-center">
+              <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-sm text-slate-500 font-medium">Loading Service Plans…</p>
+              <p className="text-xs text-slate-400 mt-1">Please wait while fetching service plans</p>
+            </div>
           </div>
         ) : filteredPlans.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">

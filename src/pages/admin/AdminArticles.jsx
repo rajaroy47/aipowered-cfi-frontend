@@ -40,7 +40,8 @@ import { Link } from 'react-router-dom';
 import AdminLayout from './AdminLayout';
 import { adminApi } from '../../api/adminApi';
 import RichTextEditor from '../../components/editor/RichTextEditor';
-import toast from 'react-hot-toast';
+import showToast from '../../components/common/Toast';
+
 import DeleteModal from '../../components/admin/DeleteModal';
 
 // ==========================================================
@@ -211,7 +212,7 @@ const AdminArticles = () => {
       
     } catch (error) {
       console.error('Error fetching articles:', error);
-      toast.error('Failed to fetch articles');
+      showToast.error('Failed to fetch articles');
     } finally {
       setLoading(false);
     }
@@ -265,7 +266,7 @@ const AdminArticles = () => {
   const handleCreate = async () => {
     try {
       if (!validateForm()) {
-        toast.error('Please fix all validation errors');
+        showToast.error('Please fix all validation errors');
         return;
       }
 
@@ -294,7 +295,7 @@ const AdminArticles = () => {
       };
       
       await adminApi.createArticle(data);
-      toast.success('Article created successfully');
+      showToast.success('Article created successfully');
       resetForm();
       setIsCreating(false);
       await fetchArticles();
@@ -302,7 +303,7 @@ const AdminArticles = () => {
     } catch (error) {
       console.error('Create error:', error);
       const errorMessage = error.response?.data?.message || 'Failed to create article';
-      toast.error(errorMessage);
+      showToast.error(errorMessage);
       
       if (error.response?.data?.errors) {
         const serverErrors = error.response.data.errors;
@@ -317,7 +318,7 @@ const AdminArticles = () => {
   const handleUpdate = async () => {
     try {
       if (!validateForm()) {
-        toast.error('Please fix all validation errors');
+        showToast.error('Please fix all validation errors');
         return;
       }
 
@@ -346,7 +347,7 @@ const AdminArticles = () => {
       };
       
       await adminApi.updateArticle(editingArticle._id, data);
-      toast.success('Article updated successfully');
+      showToast.success('Article updated successfully');
       resetForm();
       setEditingArticle(null);
       setIsCreating(false);
@@ -355,7 +356,7 @@ const AdminArticles = () => {
     } catch (error) {
       console.error('Update error:', error);
       const errorMessage = error.response?.data?.message || 'Failed to update article';
-      toast.error(errorMessage);
+      showToast.error(errorMessage);
       
       if (error.response?.data?.errors) {
         const serverErrors = error.response.data.errors;
@@ -370,41 +371,41 @@ const AdminArticles = () => {
   const handleDelete = async () => {
     try {
       await adminApi.deleteArticle(selectedArticle._id);
-      toast.success('Article deleted successfully');
+      showToast.success('Article deleted successfully');
       setShowDeleteModal(false);
       await fetchArticles();
     } catch (error) {
-      toast.error('Failed to delete article');
+      showToast.error('Failed to delete article');
     }
   };
 
   const handlePublish = async (article) => {
     try {
       await adminApi.updateArticle(article._id, { status: 'published' });
-      toast.success('Article published successfully');
+      showToast.success('Article published successfully');
       await fetchArticles();
     } catch (error) {
-      toast.error('Failed to publish article');
+      showToast.error('Failed to publish article');
     }
   };
 
   const handleArchive = async (article) => {
     try {
       await adminApi.updateArticle(article._id, { status: 'archived' });
-      toast.success('Article archived successfully');
+      showToast.success('Article archived successfully');
       await fetchArticles();
     } catch (error) {
-      toast.error('Failed to archive article');
+      showToast.error('Failed to archive article');
     }
   };
 
   const handleUnarchive = async (article) => {
     try {
       await adminApi.updateArticle(article._id, { status: 'draft' });
-      toast.success('Article restored from archive');
+      showToast.success('Article restored from archive');
       await fetchArticles();
     } catch (error) {
-      toast.error('Failed to restore article');
+      showToast.error('Failed to restore article');
     }
   };
 
@@ -1091,22 +1092,12 @@ const AdminArticles = () => {
 
         {/* Articles List */}
         {loading ? (
-          <div className="space-y-4">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 animate-pulse">
-                <div className="flex items-start gap-4">
-                  <div className="w-24 h-24 bg-slate-200 rounded-xl flex-shrink-0"></div>
-                  <div className="flex-1">
-                    <div className="h-6 bg-slate-200 rounded w-1/3"></div>
-                    <div className="h-4 bg-slate-200 rounded w-2/3 mt-2"></div>
-                    <div className="flex gap-2 mt-3">
-                      <div className="h-6 bg-slate-200 rounded w-16"></div>
-                      <div className="h-6 bg-slate-200 rounded w-16"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+            <div className="text-center">
+              <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-sm text-slate-500 font-medium">Loading Articles…</p>
+              <p className="text-xs text-slate-400 mt-1">Please wait while fetching articles</p>
+            </div>
           </div>
         ) : filteredArticles.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">

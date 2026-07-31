@@ -1373,8 +1373,12 @@ const AdminDocsManagement = () => {
 
     if (loading) {
         return (
-            <div className="min-h-[60vh] flex items-center justify-center">
-                <LoadingSpinner size="lg" text="Loading documents..." />
+            <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+                <div className="text-center">
+                    <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+                    <p className="text-sm text-slate-500 font-medium">Loading Documents…</p>
+                    <p className="text-xs text-slate-400 mt-1">Please wait while fetching documents</p>
+                </div>
             </div>
         );
     }

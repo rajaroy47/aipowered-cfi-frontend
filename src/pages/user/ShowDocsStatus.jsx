@@ -227,17 +227,11 @@ const ShowDocsStatus = () => {
     // ==========================================================
     if (loading) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg">
-                            <div className="px-6 py-20 text-center">
-                                <FiLoader className="w-12 h-12 mx-auto mb-4 text-blue-500 animate-spin" />
-                                <p className="text-sm font-medium text-slate-700">Loading document status...</p>
-                                <p className="text-xs text-slate-400 mt-1">Please wait</p>
-                            </div>
-                        </div>
-                    </div>
+            <div className="min-h-screen bg-slate-50/80 flex items-center justify-center">
+                <div className="text-center">
+                    <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto mb-4" />
+                    <p className="text-sm text-slate-500 font-medium">Loading Documents…</p>
+                    <p className="text-xs text-slate-400 mt-1">Please wait while fetching documents</p>
                 </div>
             </div>
         );

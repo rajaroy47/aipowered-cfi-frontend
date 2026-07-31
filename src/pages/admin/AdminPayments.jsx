@@ -789,6 +789,7 @@ const AdminPayments = () => {
           columns={columns}
           data={filteredPayments}
           loading={loading}
+          msg={["Loading Payment Details...", "Please wait while fetching the payment details"]}
           emptyMessage="No payments found"
           compact
         />
