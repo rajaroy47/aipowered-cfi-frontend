@@ -1610,5 +1610,5 @@ const AdminDocsManagement = () => {
     );
 };
 
-export default AdminDocsManagement;
 
+export default AdminDocsManagement;

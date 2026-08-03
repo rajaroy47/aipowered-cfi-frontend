@@ -411,6 +411,7 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     fetchServiceData();
+    
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -633,7 +634,7 @@ const renderDocumentsSection = () => {
               Documents Required
             </h2>
             <p className="text-[11px] text-slate-400 font-medium">
-              Essential documents for {service?.name || "registration"}
+              Essential documents for {service?.name  || "registration"}
             </p>
           </div>
           <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 bg-slate-50 px-2.5 py-1 rounded-full border border-slate-100">
@@ -683,7 +684,9 @@ const renderDocumentsSection = () => {
                     <LuCheck className={`${theme.tick} text-sm flex-shrink-0 ml-auto`} />
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                    {displayDescription}
+                   {/* {displayDescription} old code */} 
+                   {/* {docsDesc[idx]} */}
+                   {info.description}
                   </p>
                 </div>
               </motion.div>
